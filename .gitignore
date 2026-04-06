@@ -1,63 +1,90 @@
 # -----------------------------
-# Python
+# Python / Backend
 # -----------------------------
 __pycache__/
 *.py[cod]
-*.pyo
+*$py.class
 *.pyd
 *.so
-*.egg
-*.egg-info/
-dist/
-build/
-*.log
-
-# -----------------------------
-# Virtual environments
-# -----------------------------
-.env
-.venv/
+.Python
 env/
 venv/
+venv_new/
+.venv/
+bin/
+lib/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
 # -----------------------------
-# OS files
+# Frontend / Node.js
+# -----------------------------
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+build/
+.pnp
+.pnp.js
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# -----------------------------
+# Configuration / Secrets (NEVER PUSH THESE)
+# -----------------------------
+.env
+*.env
+.env.*
+secrets.json
+config/*.ini
+config/*.json
+
+# -----------------------------
+# Project State & Temporary Data
+# -----------------------------
+backend/src/agent_state.json
+backend/src/flow_signal.json
+backend/src/captured_photo.jpg
+backend/src/visitor_photo.png
+*.log
+tmp/
+temp/
+
+# -----------------------------
+# OS & IDE Settings
 # -----------------------------
 .DS_Store
 Thumbs.db
-
-# -----------------------------
-# Project specific (Virtual Receptionist)
-# -----------------------------
-# CSV dummy-data (sensitive logs)
-*.csv
-!dummy-data/sample_structure.csv   # allow a template if you want
-
-# Visitor, Employee, Candidate data
-dummy-data/employee_details.csv
-dummy-data/candidate_interview.csv
-dummy-data/visitor_log.csv
-dummy-data/manager_visit.csv
-
-# Config / secrets
-config/
-secrets.json
-*.ini
-
-# Environment variables
-*.env
-.env.local
-
-# -----------------------------
-# Jupyter / Notebooks
-# -----------------------------
-.ipynb_checkpoints/
-*.ipynb
-
-# -----------------------------
-# IDE / Editor settings
-# -----------------------------
 .vscode/
 .idea/
 *.swp
 *.swo
+.ntvs*
+.njsproj
+.sln
+.sw?
+
+# -----------------------------
+# Data / Models (Optional: Ignore heavy local data)
+# -----------------------------
+# backend/src/models/
+# *.pkl
+# *.pickle

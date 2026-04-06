@@ -144,7 +144,9 @@ def _manager_visit_message(emp_id: Optional[str], emp_name: str, default_message
     if not emp_id:
         return default_message
 
-    today = datetime.now().strftime("%Y-%m-%d")
+    # Use non-zero-padded format to match DynamoDB data (e.g., "2025-11-3" not "2025-11-03")
+    now = datetime.now()
+    today = f"{now.year}-{now.month}-{now.day}"
     record = get_manager_visit(emp_id, today)
     if not record:
         return default_message
@@ -155,11 +157,10 @@ def _manager_visit_message(emp_id: Optional[str], emp_name: str, default_message
     parts = [
         "✅ OTP verified.",
         f"Welcome {emp_name}!",
-        f"Hope your visit to our {office} office goes smoothly.",
+        f"Hope you had a smooth and comfortable journey. It was wonderful having you at our {office} office.",
+        "We truly hope your visit was both memorable and meaningful.",
+        "Thanks so much for taking the time to be with us."
     ]
-    if manager_name:
-        parts.append(f"Your meeting with {manager_name} is confirmed.")
-    parts.append("Let me know if you need any assistance while you're here.")
 
     return "\n".join(parts)
 

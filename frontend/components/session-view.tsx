@@ -34,7 +34,7 @@ export const SessionView = ({
   sessionStarted,
   ref,
 }: React.ComponentProps<'div'> & SessionViewProps) => {
-  const { state: agentState } = useVoiceAssistant();
+  const { state: agentState, audioTrack, videoTrack } = useVoiceAssistant();
   const [chatOpen, setChatOpen] = useState(false);
   const { messages, send } = useChatAndTranscription();
   const room = useRoomContext();
@@ -127,7 +127,12 @@ export const SessionView = ({
         <div className="from-background absolute bottom-0 left-0 h-12 w-full translate-y-full bg-gradient-to-b to-transparent" />
       </div>
 
-      <MediaTiles chatOpen={chatOpen} />
+      <MediaTiles 
+        chatOpen={chatOpen} 
+        agentState={agentState}
+        agentAudioTrack={audioTrack}
+        agentVideoTrack={videoTrack}
+      />
 
       <div className="bg-background fixed right-0 bottom-0 left-0 z-50 px-3 pt-2 pb-3 md:px-12 md:pb-12">
         <motion.div

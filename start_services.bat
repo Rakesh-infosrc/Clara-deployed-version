@@ -2,15 +2,18 @@
 echo 🤖 Starting Clara Virtual Receptionist Services
 echo ====================================================
 
-echo 🚀 Starting Backend Agent...
-cd /d "D:\AI FIX\New Flow\Virtual_Receptionist\backend"
-start "Clara Backend" cmd /k "python main.py"
+echo 🚀 Starting Backend Agent (Worker)...
+cd /d "%~dp0backend"
+start "Clara Agent Worker" cmd /k ".\venv_new\Scripts\python.exe main.py"
 
-echo Waiting 3 seconds for backend to initialize...
-timeout /t 3 /nobreak
+echo 🔑 Starting Token Server (FastAPI)...
+start "Clara Token Server" cmd /k "set PYTHONPATH=%~dp0backend\src&& .\venv_new\Scripts\python.exe src\server.py"
+
+echo Waiting 5 seconds for services to initialize...
+timeout /t 5 /nobreak
 
 echo 🌐 Starting Frontend...
-cd /d "D:\AI FIX\New Flow\Virtual_Receptionist\frontend"  
+cd /d "%~dp0frontend"  
 start "Clara Frontend" cmd /k "npm run dev"
 
 echo ✅ Services started!

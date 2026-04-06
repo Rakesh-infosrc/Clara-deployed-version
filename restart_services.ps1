@@ -11,7 +11,7 @@ Get-Process -Name "node" -ErrorAction SilentlyContinue | Where-Object {$_.Proces
 Start-Sleep -Seconds 2
 
 # Get the project directory
-$ProjectDir = "D:\AI FIX\New Flow\Virtual_Receptionist"
+$ProjectDir = $PSScriptRoot
 
 Write-Host "📁 Project Directory: $ProjectDir" -ForegroundColor Cyan
 

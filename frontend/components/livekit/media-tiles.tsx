@@ -3,9 +3,9 @@ import { Track } from 'livekit-client';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   type TrackReference,
+  type AgentState,
   useLocalParticipant,
   useTracks,
-  useVoiceAssistant,
 } from '@livekit/components-react';
 import { cn } from '@/lib/utils';
 import { AgentTile } from './agent-tile';
@@ -30,7 +30,7 @@ const animationProps = {
     scale: 0,
   },
   transition: {
-    type: 'spring',
+    type: 'spring' as const,
     stiffness: 675,
     damping: 75,
     mass: 1,
@@ -88,14 +88,17 @@ export function useLocalTrackRef(source: Track.Source) {
 
 interface MediaTilesProps {
   chatOpen: boolean;
+  agentState: AgentState;
+  agentAudioTrack?: TrackReference;
+  agentVideoTrack?: TrackReference;
 }
 
-export function MediaTiles({ chatOpen }: MediaTilesProps) {
-  const {
-    state: agentState,
-    audioTrack: agentAudioTrack,
-    videoTrack: agentVideoTrack,
-  } = useVoiceAssistant();
+export function MediaTiles({ 
+  chatOpen,
+  agentState,
+  agentAudioTrack,
+  agentVideoTrack,
+}: MediaTilesProps) {
   const [screenShareTrack] = useTracks([Track.Source.ScreenShare]);
   const cameraTrack: TrackReference | undefined = useLocalTrackRef(Track.Source.Camera);
 
@@ -103,16 +106,16 @@ export function MediaTiles({ chatOpen }: MediaTilesProps) {
   const isScreenShareEnabled = screenShareTrack && !screenShareTrack.publication.isMuted;
   const hasSecondTile = isCameraEnabled || isScreenShareEnabled;
 
-  const transition = {
+  const transition: any = {
     ...animationProps.transition,
     delay: chatOpen ? 0 : 0.15, // delay on close
   };
-  const agentAnimate = {
+  const agentAnimate: any = {
     ...animationProps.animate,
     scale: chatOpen ? 1 : 3,
     transition,
   };
-  const avatarAnimate = {
+  const avatarAnimate: any = {
     ...animationProps.animate,
     transition,
   };
@@ -185,7 +188,7 @@ export function MediaTiles({ chatOpen }: MediaTilesProps) {
                   transition={{
                     ...animationProps.transition,
                     delay: chatOpen ? 0 : 0.15,
-                  }}
+                  } as any}
                   className="h-[90px]"
                 />
               )}
@@ -200,7 +203,7 @@ export function MediaTiles({ chatOpen }: MediaTilesProps) {
                   transition={{
                     ...animationProps.transition,
                     delay: chatOpen ? 0 : 0.15,
-                  }}
+                  } as any}
                   className="h-[90px]"
                 />
               )}
